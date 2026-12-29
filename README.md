@@ -13,6 +13,11 @@ assistance and should be reviewed before you rely on them.
 This is an unofficial community project. It is not affiliated with Roblox,
 VinegarHQ, Revolution Macro, Voidstrap or KDE.
 
+## Download
+
+The prebuilt ISO and `SHA256SUMS` are published under
+[Releases](https://github.com/Breezy-yy/forgeos/releases/latest).
+
 ## What it does
 
 ```text
