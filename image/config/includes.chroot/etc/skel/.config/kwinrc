@@ -1,0 +1,9 @@
+[Compositing]
+Enabled=false
+OpenGLIsUnsafe=false
+
+[Effect-Fade]
+Enabled=false
+
+[Effect-Blur]
+Enabled=false

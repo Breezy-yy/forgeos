@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="/static/style.css?v=7">
+</head>
+<body class="login-page">
+  <form method="post" action="/login" class="login-box">
+    <label for="password">Password</label>
+    <div class="password-wrap">
+      <input type="password" id="password" name="password" autofocus autocomplete="current-password" placeholder="Enter password" required>
+      <button type="button" class="eye-btn" id="toggle-password" aria-label="Show password" aria-pressed="false" title="Show password">
+        <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.2 12s3.6-6.5 9.8-6.5S21.8 12 21.8 12s-3.6 6.5-9.8 6.5S2.2 12 2.2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <svg class="icon-eye-off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3l18 18M10.6 6c.5-.1 1-.1 1.4-.1 6.2 0 9.8 6.1 9.8 6.1a17 17 0 0 1-3.3 3.8M6.3 7.9A17 17 0 0 0 2.2 12s3.6 6.1 9.8 6.1c1.6 0 3-.4 4.3-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <input type="hidden" name="_csrf" value="{{.CSRF}}">
+    <button type="submit" class="login-btn">Sign in</button>
+    <p class="hint" id="login-hint" aria-live="polite"></p>
+  </form>
+
+  <script>
+    (function () {
+      const input = document.getElementById("password");
+      const toggle = document.getElementById("toggle-password");
+
+      function setVisible(visible) {
+        input.type = visible ? "text" : "password";
+        toggle.classList.toggle("is-visible", visible);
+        toggle.setAttribute("aria-pressed", String(visible));
+        toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+        toggle.title = visible ? "Hide password" : "Show password";
+        input.focus({ preventScroll: true });
+      }
+
+      toggle.addEventListener("click", function () {
+        setVisible(input.type === "password");
+      });
+
+      const p = new URLSearchParams(location.search).get("e");
+      const hint = document.getElementById("login-hint");
+      if (p === "bad") hint.textContent = "Incorrect password.";
+      else if (p === "csrf") hint.textContent = "Session expired — try again.";
+      else if (p === "rate") hint.textContent = "Too many attempts. Wait a minute.";
+      else hint.textContent = "";
+
+      if (p) input.select();
+    })();
+  </script>
+</body>
+</html>

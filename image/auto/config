@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+# ForgeOS image build configuration (Debian 13 "trixie").
+# Built with:  sudo lb build   (run in this directory, or via ../scripts/build-iso.sh)
+
+lb config noauto \
+  --distribution trixie \
+  --architecture amd64 \
+  --binary-images iso-hybrid \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --apt-recommends false \
+  --apt-indices false \
+  --debian-installer live \
+  --debian-installer-gui false \
+  --firmware-chroot false \
+  --firmware-binary true \
+  --bootloaders "syslinux grub-efi" \
+  --uefi-secure-boot disable \
+  --memtest none \
+  --bootappend-live "boot=live components quiet locales=en_US.UTF-8 keyboard-layouts=us timezone=Etc/UTC username=macro hostname=forgeos" \
+  --bootappend-install "quiet" \
+  --image-name "forgeos" \
+  --iso-volume "FORGEOS" \
+  --iso-application "ForgeOS Appliance" \
+  --iso-publisher "ForgeOS" \
+  --mirror-bootstrap "http://deb.debian.org/debian/" \
+  --mirror-chroot-security "http://deb.debian.org/debian-security/" \
+  --mirror-binary "http://deb.debian.org/debian/" \
+  --mirror-binary-security "http://deb.debian.org/debian-security/" \
+  "$@"

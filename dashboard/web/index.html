@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css?v=7">
+</head>
+<body class="app">
+  <aside class="sidebar">
+    <section class="side-stats" aria-label="System stats">
+      <div class="stat-row"><span class="stat-label">CPU</span><span class="stat-value" id="cpu-value">—</span></div>
+      <div class="stat-row"><span class="stat-label">GPU</span><span class="stat-value" id="gpu-value">—</span></div>
+      <div class="stat-row"><span class="stat-label">RAM</span><span class="stat-value" id="ram-value">—</span></div>
+      <div class="stat-row"><span class="stat-label">CPU temp</span><span class="stat-value" id="temp-value">—</span></div>
+      <div class="stat-row"><span class="stat-label">GPU temp</span><span class="stat-value" id="gpu-temp-value">—</span></div>
+    </section>
+
+    <section class="side-keys" aria-label="Keys">
+      <span class="side-label">Keys</span>
+      <button type="button" class="keycap" data-combo="shift">Shift</button>
+      <button type="button" class="keycap" data-combo="shift+f5">Shift + F5</button>
+    </section>
+
+    <form method="post" action="/logout" class="logout-form">
+      <button type="submit" class="logout-btn">Sign out</button>
+    </form>
+  </aside>
+
+  <main class="main">
+    <div class="panel vnc-panel">
+      <div class="panel-head">
+        <h2>Live Desktop</h2>
+        <a class="plain-link" href="/screen/vnc.html?autoconnect=1&amp;resize=scale&amp;reconnect=1&amp;reconnect_delay=1500&amp;path=%2Fwebsockify" target="_blank" rel="noopener">Open full screen</a>
+      </div>
+      <div class="vnc-wrap">
+        <iframe
+          id="vnc-frame"
+          title="Live desktop"
+          src="/screen/vnc.html?autoconnect=1&amp;resize=scale&amp;reconnect=1&amp;reconnect_delay=1500&amp;path=%2Fwebsockify"
+          allow="clipboard-read; clipboard-write; fullscreen"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js?v=7"></script>
+</body>
+</html>

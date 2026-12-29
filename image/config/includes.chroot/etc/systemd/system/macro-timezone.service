@@ -1,0 +1,14 @@
+[Unit]
+Description=ForgeOS automatic timezone from network geolocation
+After=network-online.target time-sync.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/macro/autotimezone.sh
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

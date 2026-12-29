@@ -1,0 +1,107 @@
+# ForgeOS package selection (Debian 13, amd64)
+# NOTE: apt installs with --no-install-recommends via --apt-recommends false.
+
+## Firmware / microcode (Intel + AMD + Wi-Fi for the generic image)
+firmware-intel-graphics
+firmware-amd-graphics
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-ti-connectivity
+intel-microcode
+amd64-microcode
+wireless-regdb
+
+## Mesa / Intel GPU
+libgl1-mesa-dri
+mesa-vulkan-drivers
+libgl1
+libegl-mesa0
+libglx-mesa0
+libgbm1
+libdrm-intel1
+
+## X11 / VNC virtual display
+tigervnc-standalone-server
+xauth
+xkb-data
+x11-utils
+x11-xserver-utils
+x11-xkb-utils
+libjpeg62-turbo
+libxfont2
+libxcvt0
+libxshmfence1
+
+## KDE Plasma 6 (X11 session)
+plasma-workspace
+plasma-desktop
+kwin-x11
+systemsettings
+kscreen
+dolphin
+konsole
+kde-cli-tools
+polkit-kde-agent-1
+
+## Flatpak / portals
+flatpak
+xdg-desktop-portal
+xdg-desktop-portal-kde
+xdg-utils
+desktop-file-utils
+hicolor-icon-theme
+shared-mime-info
+xdg-user-dirs
+dbus-user-session
+dbus-x11
+libpam-systemd
+gnome-keyring
+
+## Base services
+openssh-server
+chrony
+nftables
+systemd-resolved
+tzdata
+curl
+ca-certificates
+sudo
+less
+nano
+pciutils
+usbutils
+
+## Networking: NetworkManager handles Ethernet + Wi-Fi; Plasma applet for Wi-Fi
+network-manager
+plasma-nm
+wpasupplicant
+iw
+rfkill
+
+## Diagnostics / automation helpers
+python3
+xdotool
+intel-gpu-tools
+
+## Memory management (zram) + fonts
+systemd-zram-generator
+fonts-noto-core
+
+## Browser
+firefox-esr
+
+## Voidstrap 2.0 runtime dependencies (the local package is staged by
+## scripts/fetch-voidstrap.sh and installed from config/packages.chroot)
+libpulse0
+libnotify-bin
+libsecret-tools
+libglib2.0-bin
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-libav
+libwebkit2gtk-4.1-0

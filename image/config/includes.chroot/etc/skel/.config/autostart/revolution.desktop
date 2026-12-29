@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Revolution Macro
+Comment=Bee Swarm Simulator macro
+Exec=/usr/local/libexec/macro/launch-app.sh revolution
+Terminal=false
+X-KDE-autostart-phase=2
+X-KDE-autostart-after=panel
+OnlyShowIn=KDE;

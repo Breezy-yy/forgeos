@@ -1,0 +1,18 @@
+[Unit]
+Description=ForgeOS web dashboard
+After=network-online.target macro-setup.service
+Wants=network-online.target macro-setup.service
+
+[Service]
+User=macro
+Group=macro
+SupplementaryGroups=video render
+ExecStart=/usr/local/bin/macro-dashboard -addr 0.0.0.0:4444 -vnc 127.0.0.1:5900 -gpu-top-bin /usr/bin/intel_gpu_top -hash-file /etc/macro/dashboard.pw
+Restart=always
+RestartSec=3
+AmbientCapabilities=CAP_PERFMON
+CapabilityBoundingSet=CAP_PERFMON
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target

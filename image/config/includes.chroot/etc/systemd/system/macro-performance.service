@@ -1,0 +1,12 @@
+[Unit]
+Description=ForgeOS performance profile (CPU governor, iGPU clocks)
+After=sysinit.target local-fs.target
+Before=macro-session.service macro-dashboard.service multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/libexec/macro/performance.sh
+
+[Install]
+WantedBy=multi-user.target

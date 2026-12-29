@@ -1,0 +1,11 @@
+[Unit]
+Description=ForgeOS first-run setup (password, directories)
+Before=macro-dashboard.service macro-session.service macro-provision.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/macro/setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

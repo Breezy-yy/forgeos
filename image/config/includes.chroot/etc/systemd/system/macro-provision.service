@@ -1,0 +1,15 @@
+[Unit]
+Description=ForgeOS Flatpak provisioning
+After=network-online.target macro-setup.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/macro/provision.sh
+Restart=on-failure
+RestartSec=60
+TimeoutStartSec=1200
+
+[Install]
+WantedBy=multi-user.target

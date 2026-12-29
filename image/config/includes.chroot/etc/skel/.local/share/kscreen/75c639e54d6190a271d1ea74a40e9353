@@ -1,0 +1,26 @@
+[
+    {
+        "enabled": true,
+        "id": "VNC-0",
+        "metadata": {
+            "name": "VNC-0"
+        },
+        "mode": {
+            "refresh": 59.946022033691406,
+            "size": {
+                "height": 900,
+                "width": 1600
+            }
+        },
+        "overscan": 0,
+        "pos": {
+            "x": 0,
+            "y": 0
+        },
+        "priority": 1,
+        "rgbrange": 0,
+        "rotation": 1,
+        "scale": 1,
+        "vrrpolicy": 2
+    }
+]

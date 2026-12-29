@@ -1,0 +1,5 @@
+# ForgeOS runtime defaults.
+# 1600x900 is 16:9 and is officially supported by Revolution Macro (smaller GPU load
+# than 1080p on integrated graphics). Set back to 1920x1080 if you prefer.
+MACRO_RESOLUTION=1600x900
+MACRO_DISPLAY=:1
